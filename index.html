@@ -7,13 +7,10 @@
     <meta name="description" content="A distilled collection of things I discovered — in articles, books, and online explorations — that shifted my thinking.">
     <link rel="canonical" href="https://alessandrosblog.it.eu.org/">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,300..600&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-
     <link rel="alternate" type="application/atom+xml" title="Alessandro's blog" href="feed.xml">
+    <link rel="stylesheet" href="assets/css/fonts.css?v=e020d3f6e14a">
     <link rel="stylesheet" href="assets/css/style.css?v=e020d3f6e14a">
-    <link id="prism-theme" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism.min.css">
+    <link id="prism-theme" rel="stylesheet" href="assets/vendor/prism/themes/prism.min.css">
 
     <!-- Open Graph / Twitter (homepage) -->
     <meta property="og:title" content="Alessandro's blog — Publicly collecting what I learn">
@@ -179,15 +176,48 @@
                         <h1>Privacy</h1>
                     </header>
                     <div class="post-content">
-                        <p>This page is strictly informational and does not constitute legal advice.</p>
+                        <p>This notice explains what happens to information when you visit this website. It is provided under Article 13 of the EU General Data Protection Regulation (GDPR).</p>
+
+                        <h2>Data controller</h2>
+                        <p>The data controller is Alessandro Linzi. Contact: <a href="mailto:alessandro.linzi.phd@icloud.com">alessandro.linzi.phd@icloud.com</a>. There is no data protection officer for this site.</p>
+
+                        <h2>What this site processes</h2>
                         <ul>
-                            <li><strong>Privacy-friendly analytics.</strong> This site uses Cloudflare Web Analytics to measure aggregate traffic without using analytics or advertising cookies.</li>
-                            <li><strong>Theme preference.</strong> Your preference for dark or light mode is stored locally on your device using localStorage.</li>
-                            <li><strong>Server logging.</strong> Our CDN (Cloudflare) may log basic request information such as IP addresses for security and performance purposes.</li>
-                            <li><strong>Contact links.</strong> Links to X and LinkedIn direct you to third-party platforms with their own privacy policies.</li>
-                            <li><strong>Contributions.</strong> This blog is open source. Contributions are welcome on <a href="https://github.com/linzialessandro/alessandrosblog" target="_blank" rel="noopener noreferrer">GitHub</a>.</li>
-                            <li><strong>Donations.</strong> The donation link directs you to PayPal, a third-party service operating under its own privacy policy.</li>
+                            <li><strong>Connection and request data.</strong> The site is hosted on Cloudflare. When your browser requests a page, Cloudflare processes technical data needed to deliver and protect it. That can include your IP address, the date and time, the URL, and the user agent. Cloudflare may also send <code>Report-To</code> and <code>NEL</code> response headers so the browser can report network errors to Cloudflare. This site does not run its own server and does not add those headers in the repository.</li>
+                            <li><strong>Aggregate statistics.</strong> Cloudflare Web Analytics is turned on. Cloudflare injects its beacon script; the script is not in this site's source. It does not use cookies or <code>localStorage</code>. Cloudflare's documentation describes the product as aggregate, cookieless statistics (for example page views, referrers, and device type) and states that Web Analytics does not collect visitors' personal data. The measurement is still a request to Cloudflare.</li>
+                            <li><strong>Preferences on your device.</strong> The pages store two values in <code>localStorage</code> in your browser: <code>theme</code> (light or dark) and <code>selectedTags</code> (the tag filter last used on the homepage). They stay on your device and are not sent to the server. If storage is blocked, the site still loads; it just does not remember those choices.</li>
                         </ul>
+                        <p>The site does not set cookies. It does not ask you to create an account. Nothing is collected through a form unless you choose to write to the address above.</p>
+
+                        <h2>Purposes and legal basis</h2>
+                        <ul>
+                            <li><strong>Delivering and securing the site.</strong> Connection and request data, including network-error reports sent under the headers above, are processed so the page you asked for can be served, cached, and protected against abuse. The legal basis is legitimate interests under GDPR Article 6(1)(f): operating this personal site and keeping it available.</li>
+                            <li><strong>Aggregate readership.</strong> Cloudflare Web Analytics is used to see, in aggregate, which pages are read. It is not used for advertising, and this site does not sell visitor data. The legal basis is legitimate interests under Article 6(1)(f): understanding how a personal site is used, with cookieless aggregate figures.</li>
+                            <li><strong>Remembering display choices.</strong> <code>theme</code> and <code>selectedTags</code> are written only in your browser so the site can reopen in the same theme and with the same tag filter.</li>
+                        </ul>
+                        <p>You do not have to provide personal data to read the site. Request data is processed because that is how a page is fetched. This is not a contractual or statutory requirement to hand over data. The site makes no automated decision that produces a legal or similarly significant effect for you.</p>
+                        <p>This processing is not based on consent, so there is no consent to withdraw. Where the basis is legitimate interests, the corresponding right is the right to object, described below.</p>
+
+                        <h2>How long it is kept</h2>
+                        <ul>
+                            <li><code>theme</code> and <code>selectedTags</code> remain in your browser until you change them, clear site data, or the browser removes them. This site does not keep a copy.</li>
+                            <li>This site does not set a retention period for Cloudflare's request logs. Cloudflare's privacy policy says personal information is kept for as long as the purpose requires and is then deleted. It does not publish one fixed period for proxy logs that this notice can quote. The criteria are in <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's privacy policy</a> (data retention).</li>
+                            <li>For Web Analytics, Cloudflare's FAQ states that unsampled beacon data is kept for seven days and then stored in aggregated, sampled form, and that the dashboard shows the previous six months. That period is Cloudflare's, not one this site configures. See the <a href="https://developers.cloudflare.com/web-analytics/faq/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics FAQ</a>.</li>
+                        </ul>
+
+                        <h2>Recipients</h2>
+                        <p>Cloudflare, Inc. receives the request data and the Web Analytics measurements as the host, CDN, and analytics provider. This site does not pass visitor data to advertisers.</p>
+                        <p>Links to X, LinkedIn, GitHub, and PayPal leave this site. Those services then process data under their own notices. Contributions are made on <a href="https://github.com/linzialessandro/alessandrosblog" target="_blank" rel="noopener noreferrer">GitHub</a>. This site does not send them the <code>theme</code> or <code>selectedTags</code> values.</p>
+
+                        <h2>Transfers outside the EU</h2>
+                        <p>Cloudflare is based in the United States and may process this data outside the European Economic Area, including in the United States. Cloudflare states that transfers from the EEA rely on its certification under the EU-US Data Privacy Framework and, if that certification lapses or for other international transfers, on the European Commission's Standard Contractual Clauses. Those safeguards are Cloudflare's description, and they can change. See <a href="https://www.cloudflare.com/trust-hub/gdpr/" target="_blank" rel="noopener noreferrer">Cloudflare's GDPR FAQ</a> and its privacy policy. This site does not itself send your data to any other country or recipient.</p>
+
+                        <h2>Your rights</h2>
+                        <p>Where the GDPR applies, you can ask Alessandro Linzi for access to personal data about you, and for rectification, erasure, or restriction of processing. You can object to processing based on legitimate interests. Data portability applies only in the cases the GDPR lists; it does not generally apply to processing based only on legitimate interests. To use these rights, email <a href="mailto:alessandro.linzi.phd@icloud.com">alessandro.linzi.phd@icloud.com</a>.</p>
+                        <p>You also have the right to lodge a complaint with a supervisory authority. In Italy that authority is the Garante per la protezione dei dati personali: <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener noreferrer">www.garanteprivacy.it</a>.</p>
+
+                        <h2>Fonts and other scripts</h2>
+                        <p>DM Sans, Playfair Display, and the Prism syntax highlighter are served from this site. Pages do not load fonts or the code highlighter from Google or jsDelivr. Cloudflare may still inject the Web Analytics beacon described above.</p>
                     </div>
                 </div>
             </div>
@@ -232,7 +262,7 @@
                 <!-- Section 2 -->
                 <section class="bts-section scroll-reveal">
                     <h2>Engineering Simplicity with Google AI</h2>
-                    <p>Building something elegantly simple in 2026 is surprisingly complex. We aimed for absolute minimalism: no heavy frameworks, no dynamic servers, and zero trackers. Just pure semantic HTML, a refined CSS design system, and an incredibly efficient static architecture.</p>
+                    <p>Building something elegantly simple in 2026 is surprisingly complex. We aimed for absolute minimalism: no heavy frameworks, no dynamic servers, and no advertising trackers. Fonts and the code highlighter are files on this site. Cloudflare Web Analytics counts visits in aggregate, without cookies. The pages are semantic HTML, a refined CSS design system, and a static architecture.</p>
                     <p>To achieve this, we partnered exclusively with Google AI, leveraging the power of <strong>Gemini</strong> via Google AI Studio and the autonomous agentic capabilities of the <strong>Antigravity suite</strong>—all at the cost of a standard Google AI Pro subscription.</p>
 
                     <h3>The Global Project Architecture</h3>
@@ -258,7 +288,7 @@
                     <h2>Our Philosophy</h2>
                     <p>The core mission of this space is to make the complex intuitive, balancing high aesthetics with uncompromising performance. We build on three principles:</p>
                     <ol class="bts-list">
-                        <li><strong>Privacy by Design.</strong> You will find no cookie banners here, because there are no cookies. We don't track you.</li>
+                        <li><strong>Privacy by Design.</strong> The site does not set cookies, so there is no cookie banner. Cloudflare Web Analytics counts visits in aggregate, without cookies. Theme and tag-filter choices stay in this browser.</li>
                         <li><strong>Performance as Respect.</strong> Your time is invaluable. There are no dynamic build steps between our writing and your reading—just a seamless, fluid static delivery.</li>
                         <li><strong>Open by Default.</strong> The engine behind this blog is entirely open source, available for you to inspect, dissect, and learn from.</li>
                     </ol>
@@ -336,14 +366,14 @@
 
     </div><!-- #app -->
 
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markup.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-css.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-clike.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-json.min.js"></script>
+    <script src="assets/vendor/prism/prism.js"></script>
+    <script src="assets/vendor/prism/components/prism-markup.min.js"></script>
+    <script src="assets/vendor/prism/components/prism-css.min.js"></script>
+    <script src="assets/vendor/prism/components/prism-clike.min.js"></script>
+    <script src="assets/vendor/prism/components/prism-javascript.min.js"></script>
+    <script src="assets/vendor/prism/components/prism-python.min.js"></script>
+    <script src="assets/vendor/prism/components/prism-bash.min.js"></script>
+    <script src="assets/vendor/prism/components/prism-json.min.js"></script>
     <script type="module" src="assets/js/main.js?v=e020d3f6e14a"></script>
 </body>
 </html>

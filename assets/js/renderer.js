@@ -105,8 +105,8 @@ export class Renderer {
         if (!link) return;
         const dark = theme === "dark";
         link.href = dark
-            ? "https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css"
-            : "https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism.min.css";
+            ? "assets/vendor/prism/themes/prism-tomorrow.min.css"
+            : "assets/vendor/prism/themes/prism.min.css";
     }
 
     _prepareCodeBlocks(root) {

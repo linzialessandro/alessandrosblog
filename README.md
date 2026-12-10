@@ -8,7 +8,7 @@ A minimalist static blog for sharing insights on AI, technology, and learning. B
 
 This is a lightweight, static blog that prioritizes:
 - **Performance**: No frameworks, no build steps for the main site
-- **Privacy**: No tracking, no cookies
+- **Privacy**: No cookies. Aggregate, cookieless Cloudflare Web Analytics, disclosed on the privacy page. Fonts and syntax highlighting are self-hosted.
 - **Simplicity**: Pure HTML/CSS/JS with a clean, readable design
 - **Quality**: Automated validation and semantic checks for content
 
@@ -25,7 +25,10 @@ This is a lightweight, static blog that prioritizes:
 │   └── posts/              # Individual post JSON files (loaded on demand)
 ├── posts/                  # Pre-rendered HTML pages per post (crawlers / social)
 ├── assets/
+│   ├── css/                # Design system and self-hosted font faces
+│   ├── fonts/              # DM Sans and Playfair Display (SIL OFL)
 │   ├── js/                 # SPA modules (store, router, renderer, build-id)
+│   ├── vendor/prism/       # Prism 1.29.0 (MIT), self-hosted
 │   └── pdfs/               # PDF versions of blog posts
 ├── docs/                   # Project documentation (OKF Knowledge Graph)
 ├── scripts/
@@ -176,7 +179,7 @@ If you're interested in contributing to the codebase:
 
 1. **Study the codebase thoroughly** before making changes
 2. **Only contribute what you understand** - ensure you fully comprehend how your changes integrate with the existing architecture
-3. **Respect the privacy-first philosophy** - this blog prioritizes user privacy with no tracking, no cookies, and no analytics. Any feature contributions must maintain these principles
+3. **Respect the privacy-first philosophy** - no cookies and no advertising trackers. Cloudflare Web Analytics provides aggregate, cookieless statistics, which the privacy notice discloses. Do not add third-party fonts, CDNs, or other requests that the privacy notice does not describe.
 4. Follow the existing code style and patterns
 5. Test your changes locally before submitting
 6. Run validation tools (e.g., `blogq`) to ensure quality

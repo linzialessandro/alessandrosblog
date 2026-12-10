@@ -53,11 +53,20 @@ function toLatexBodyViaPandoc(html) {
 function memoirDoc({ title, bodyLatex }) {
   return String.raw`\documentclass[11pt,a4paper,oneside]{memoir}
 
-% Fonts (robust: no fontspec / no OS font discovery)
-\usepackage[T1]{fontenc}
-\usepackage{tgpagella}
-\usepackage{inconsolata}
-\usepackage{microtype}
+% Unicode via XeLaTeX. Text stays TeX Gyre Pagella. Code is DejaVu Sans Mono
+% because Inconsolata has no Greek, operators, or combining marks used in posts.
+% Pagella also lacks superscripts ⁰⁴⁶⁸⁹; those fall back to DejaVu Serif.
+% microtype is omitted: its Palatino setup errors on those active characters.
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
+\newfontfamily\supfallback{DejaVu Serif}
+\usepackage{newunicodechar}
+\newunicodechar{⁰}{{\supfallback ⁰}}
+\newunicodechar{⁴}{{\supfallback ⁴}}
+\newunicodechar{⁶}{{\supfallback ⁶}}
+\newunicodechar{⁸}{{\supfallback ⁸}}
+\newunicodechar{⁹}{{\supfallback ⁹}}
 
 % Layout (memoir-native)
 \setlrmarginsandblock{1.15in}{1.15in}{*}

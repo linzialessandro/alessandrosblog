@@ -122,7 +122,7 @@ jobs:
             texlive-latex-recommended \
             texlive-latex-extra \
             fonts-texgyre \
-            fonts-inconsolata
+            fonts-dejavu-core
 
       - name: Build PDFs
         run: node scripts/build-pdfs.mjs

@@ -1,5 +1,8 @@
 # Directory Update Log
 
+## 2026-12-10
+* **Update**: Self-hosted DM Sans, Playfair Display, and Prism. Privacy notice, README, and the Behind the Architecture modal now match Cloudflare request logs, cookieless Web Analytics, and on-device `theme` / `selectedTags` storage. Knowledge notes for the design system, infrastructure, SEO analytics, glossary, and static pages follow that.
+
 ## 2026-07-30
 * **Update**: High→low backlog — OG images, Prism highlighting, SEO check + Search Console harvest docs, SPA asset `?v=` bust, static pages on design system, guest-contrib pipeline docs, PDFs in CI, SearchAction, extra blogq tests; removed `index.html.bak`.
 * **Update**: Synced OKF graph with the Unlock the Blog ship — static pre-render, Atom feed, JSON-LD, BUILD_ID cache busting, blogq tests, and CI publish.

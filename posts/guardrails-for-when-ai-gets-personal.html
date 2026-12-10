@@ -9,13 +9,10 @@
   <link rel="canonical" href="https://alessandrosblog.it.eu.org/posts/guardrails-for-when-ai-gets-personal">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,300..600&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=e020d3f6e14a">
   <link rel="stylesheet" href="../assets/css/style.css?v=e020d3f6e14a">
   <link rel="stylesheet" href="../assets/css/static-post.css?v=e020d3f6e14a">
-  <link id="prism-theme" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism.min.css">
+  <link id="prism-theme" rel="stylesheet" href="../assets/vendor/prism/themes/prism.min.css">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Guardrails for when AI gets personal">
@@ -108,22 +105,22 @@
     </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markup.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-css.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-clike.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-json.min.js"></script>
+  <script src="../assets/vendor/prism/prism.js"></script>
+  <script src="../assets/vendor/prism/components/prism-markup.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-css.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-clike.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-javascript.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-python.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-bash.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-json.min.js"></script>
   <script>
     (function () {
       var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       var link = document.getElementById('prism-theme');
       if (link) {
         link.href = dark
-          ? 'https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css'
-          : 'https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism.min.css';
+          ? '../assets/vendor/prism/themes/prism-tomorrow.min.css'
+          : '../assets/vendor/prism/themes/prism.min.css';
       }
       if (window.Prism) Prism.highlightAll();
     })();

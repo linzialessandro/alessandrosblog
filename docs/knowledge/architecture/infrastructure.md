@@ -4,7 +4,7 @@ title: Infrastructure & Dependencies
 description: Documents hosting, DNS, tool dependencies, Dependabot, and the lightweight CI publish pipeline for static artifacts.
 resource: Website/.github/workflows/publish.yml
 tags: [architecture, infrastructure, hosting, dependencies, devops, ci]
-timestamp: 2026-07-30T23:45:00Z
+timestamp: 2026-12-10T21:40:00Z
 ---
 
 # Infrastructure & Dependencies
@@ -19,7 +19,7 @@ Alessandro's Blog is infrastructure-light: a static site on a CDN with no applic
 |---|---|---|
 | **Domain** | [EU.org / nic.eu.org](https://nic.eu.org) | Free, community-run domain registry operating since 1996. Aligns with the blog's open-web philosophy. TLD: `it.eu.org` |
 | **Live URL** | `https://alessandrosblog.it.eu.org` | Primary public URL |
-| **CDN / Proxy** | Cloudflare | Handles TLS, DDoS protection, caching, and privacy-friendly aggregate analytics (no cookies, no personal tracking) |
+| **CDN / Proxy** | Cloudflare | TLS, DDoS protection, caching, request logs, and Cloudflare Web Analytics (aggregate and cookieless; the beacon is injected at the edge, not stored in the repo) |
 | **Origin** | GitHub Pages or equivalent static host | Serves static files (`index.html`, `api/`, `posts/`, `feed.xml`, `sitemap.xml`, `assets/`) |
 
 ---

@@ -4,7 +4,7 @@ title: Static Generators
 description: Node utilities that turn posts.json into the static API, pre-rendered HTML pages, Atom feed, sitemap, and BUILD_ID cache token.
 resource: Website/scripts/
 tags: [components, build, seo, feed, sitemap]
-timestamp: 2026-07-30T23:45:00Z
+timestamp: 2026-12-10T21:40:00Z
 ---
 
 # Static Generators
@@ -15,7 +15,7 @@ Small Node.js scripts (no npm dependencies) materialize publish artifacts from `
 |---|---|---|
 | `scripts/build-static-api.js` | `api/*`, `assets/js/build-id.js`, patches `index.html` `?v=` | Lazy-load API + SPA/CSS cache bust |
 | `scripts/build-og-images.py` | `assets/og/{slug}.png`, `default.png` | Branded 1200×630 social cards (Pillow) |
-| `scripts/build-static-pages.js` | `posts/{slug}.html` | Design-system static HTML + OG image meta + Article JSON-LD + Prism |
+| `scripts/build-static-pages.js` | `posts/{slug}.html` | Design-system static HTML + OG image meta + Article JSON-LD + self-hosted fonts and Prism |
 | `tools/generate-feed.js` | `feed.xml` | Atom feed (latest 20 posts) |
 | `tools/generate-sitemap.js` | `sitemap.xml` | Prefers `/posts/{slug}.html` when present |
 | `tools/check-seo.js` | exit status + diagnostics | On-repo SEO surface validator |
