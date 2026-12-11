@@ -4,12 +4,12 @@ title: CSS Design System
 description: Documents the design token architecture, layout primitives, dark mode mechanism, animation system, and all major component classes.
 resource: Website/assets/css/style.css
 tags: [architecture, css, design, tokens, theming]
-timestamp: 2026-06-30T18:27:00Z
+timestamp: 2026-12-10T21:40:00Z
 ---
 
 # CSS Design System
 
-The blog's visual identity is defined in a single file, `assets/css/style.css`, using a token-based approach built on CSS custom properties. There are no utility frameworks — every style is intentional and authored directly.
+The blog's visual identity is defined in `assets/css/style.css`, using a token-based approach built on CSS custom properties. There are no utility frameworks — every style is intentional and authored directly. DM Sans and Playfair Display are self-hosted variable fonts (SIL Open Font License) in `assets/fonts/`, declared in `assets/css/fonts.css`. Pages do not load Google Fonts.
 
 ## Design Tokens (CSS Custom Properties)
 

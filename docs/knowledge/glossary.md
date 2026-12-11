@@ -3,7 +3,7 @@ type: Concept
 title: Glossary
 description: Definitions for the core concepts in the Blog Website.
 tags: [glossary, domain]
-timestamp: 2026-07-30T23:45:00Z
+timestamp: 2026-12-10T21:40:00Z
 ---
 
 # Glossary
@@ -22,4 +22,4 @@ timestamp: 2026-07-30T23:45:00Z
 - **JSON-LD**: Schema.org structured data embedded as `<script type="application/ld+json">`. Static Post Pages use `Article`; the homepage uses `WebSite` + `Person`.
 - **Publish Pipeline**: Ordered regeneration of Static API, OG images, Static Post Pages, Atom Feed, sitemap, SEO check, and PDFs. Automated on `main` by GitHub Actions.
 - **OG Image**: Branded 1200×630 social card PNG under `assets/og/` used as `og:image` / `twitter:image` for homepage and Static Post Pages.
-- **Prism**: Client-side syntax highlighter for code blocks in the SPA and Static Post Pages; theme follows light/dark mode.
+- **Prism**: Client-side syntax highlighter (Prism 1.29.0, MIT) for code blocks in the SPA and Static Post Pages. Files are self-hosted under `assets/vendor/prism/`; the theme follows light/dark mode.

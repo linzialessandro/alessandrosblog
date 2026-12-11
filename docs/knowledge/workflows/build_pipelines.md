@@ -4,7 +4,7 @@ title: Build Pipelines
 description: Documents compilation workflows including static API generation, static HTML pages, Atom feed, sitemap updates, cache-bust BUILD_ID, CI publish, and LaTeX PDF compiling.
 resource: Website/scripts/
 tags: [workflows, build, static-api, pdf, sitemap, feed, ci]
-timestamp: 2026-07-30T23:30:00Z
+timestamp: 2026-12-10T21:40:00Z
 ---
 
 # Build Pipelines
@@ -55,7 +55,7 @@ graph TD
 ## 2. Static Pages Builder (`build-static-pages.js`)
 - **Location**: `scripts/build-static-pages.js`
 - **Purpose**: Pre-renders a self-contained HTML page per post for crawlers and social unfurlers.
-- **Output**: `posts/{slug}.html` with title, description, OG tags, canonical URL, Article JSON-LD, and full body content.
+- **Output**: `posts/{slug}.html` with title, description, OG tags, canonical URL, Article JSON-LD, and full body content. Stylesheets, fonts, and Prism are same-origin; the template must not point at Google Fonts or jsDelivr.
 - **Command**:
   ```bash
   node scripts/build-static-pages.js
@@ -97,7 +97,7 @@ graph TD
   2. If `assets/pdfs/{slug}.pdf` already exists, it is skipped (incremental: only generates missing PDFs).
   3. Sanitizes content: removes `<p>read more here...</p>` tag structures, escapes LaTeX reserved characters.
   4. Calls `pandoc` shell process to convert filtered HTML body into LaTeX blocks (`pandoc -f html -t latex`).
-  5. Wraps output in a custom Memoir Document template (which defines fonts like Pagella and Inconsolata, margins, ESO-Pic logo overlays).
+  5. Wraps output in a custom Memoir Document template (TeX Gyre Pagella for text, DejaVu Sans Mono for code so Greek and symbols in posts are real glyphs, margins, ESO-Pic logo overlays).
   6. Spawns `xelatex` compiler on a temporary copy, verifying a PDF was generated.
   7. Copies finalized output to `assets/pdfs/{slug}.pdf`.
 - **Dependencies**: Requires `pandoc` and TeX Live / MacTeX (`xelatex`) installed on the host system.

@@ -4,7 +4,7 @@ title: SEO Strategy
 description: Documents search discoverability — static pre-rendered posts, JSON-LD, Atom feed, sitemap URL logic, robots.txt, and privacy-first analytics.
 resource: Website/scripts/build-static-pages.js
 tags: [workflows, seo, metadata, sitemap, feed, json-ld]
-timestamp: 2026-07-30T23:30:00Z
+timestamp: 2026-12-10T21:40:00Z
 ---
 
 # SEO Strategy
@@ -125,13 +125,11 @@ All crawlers may index the main site. Source directories, submission drafts, and
 
 ## Analytics
 
-This blog uses **Cloudflare Web Analytics** — a privacy-first analytics system that:
+Cloudflare Web Analytics is enabled for this site. The beacon is injected by Cloudflare; it is not in the repository. It does not use cookies. Cloudflare describes the product as aggregate statistics and states that it does not collect visitors' personal data for this product. Edge request logs can still include IP addresses.
 
-- Uses **no cookies**.
-- Collects **no personal data**.
-- Reports only aggregate traffic metrics (page views, referrers, device types).
+The privacy notice (`#privacy` in the SPA) is the visitor-facing disclosure: controller, purposes, legal basis, retention, recipients, transfers, and rights.
 
-This is disclosed in the Privacy page (`#privacy`).
+DM Sans, Playfair Display, and Prism are self-hosted. Pages must not request `fonts.googleapis.com`, `fonts.gstatic.com`, or `cdn.jsdelivr.net`.
 
 ---
 
