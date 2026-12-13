@@ -70,6 +70,9 @@ jobs:
       - name: Generate Atom feed
         run: node tools/generate-feed.js
 
+      - name: Generate archive page
+        run: node tools/generate-archive.js
+
       - name: Generate sitemap
         run: node tools/generate-sitemap.js
 
@@ -80,7 +83,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add api/ posts/ feed.xml sitemap.xml assets/js/build-id.js assets/og/ index.html
+          git add api/ posts/ feed.xml archive.html sitemap.xml assets/js/build-id.js assets/og/ index.html
           if git diff --staged --quiet; then
             echo "No artifact changes to commit."
           else
