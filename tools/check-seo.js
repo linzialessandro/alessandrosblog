@@ -32,6 +32,7 @@ function main() {
   if (!exists('posts.json')) errors.push('posts.json missing');
   if (!exists('sitemap.xml')) errors.push('sitemap.xml missing');
   if (!exists('feed.xml')) errors.push('feed.xml missing');
+  if (!exists('archive.html')) errors.push('archive.html missing');
   if (!exists('robots.txt')) errors.push('robots.txt missing');
   if (!exists('index.html')) errors.push('index.html missing');
   if (!exists('assets/og/default.png')) errors.push('assets/og/default.png missing — run scripts/build-og-images.py');
@@ -39,6 +40,7 @@ function main() {
   const posts = JSON.parse(read('posts.json')).posts || [];
   const sitemap = exists('sitemap.xml') ? read('sitemap.xml') : '';
   const feed = exists('feed.xml') ? read('feed.xml') : '';
+  const archiveHtml = exists('archive.html') ? read('archive.html') : '';
   const indexHtml = exists('index.html') ? read('index.html') : '';
   const robots = exists('robots.txt') ? read('robots.txt') : '';
 
@@ -51,6 +53,23 @@ function main() {
   if (indexHtml && !indexHtml.includes('application/ld+json')) {
     errors.push('index.html missing JSON-LD');
   }
+  if (indexHtml && !indexHtml.includes('href="/archive"')) {
+    errors.push('index.html missing static link to /archive');
+  }
+  if (sitemap && !sitemap.includes(`<loc>${DOMAIN}/archive</loc>`)) {
+    errors.push(`sitemap.xml missing ${DOMAIN}/archive`);
+  }
+  if (archiveHtml) {
+    if (!archiveHtml.includes(`<link rel="canonical" href="${DOMAIN}/archive">`)) {
+      errors.push(`archive.html missing self-canonical (${DOMAIN}/archive)`);
+    }
+    const forbiddenHosts = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];
+    for (const host of forbiddenHosts) {
+      if (archiveHtml.includes(host)) {
+        errors.push(`archive.html references forbidden third-party host: ${host}`);
+      }
+    }
+  }
   if (indexHtml && !indexHtml.includes('SearchAction')) {
     warnings.push('index.html WebSite JSON-LD has no SearchAction');
   }
@@ -61,6 +80,7 @@ function main() {
   let missingHtml = 0;
   let missingOg = 0;
   let missingSitemap = 0;
+  let missingArchive = 0;
   let missingJsonLd = 0;
   let missingOgImageMeta = 0;
 
@@ -88,6 +108,10 @@ function main() {
       missingSitemap++;
       if (missingSitemap <= 5) errors.push(`Sitemap missing: ${loc}`);
     }
+    if (archiveHtml && !archiveHtml.includes(`href="/posts/${slug}"`)) {
+      missingArchive++;
+      if (missingArchive <= 5) errors.push(`archive.html missing link: href="/posts/${slug}"`);
+    }
 
     const html = read(htmlRel);
     if (!html.includes('application/ld+json')) {
@@ -105,6 +129,7 @@ function main() {
 
   if (missingHtml > 5) errors.push(`…and ${missingHtml - 5} more missing static pages`);
   if (missingOg > 5) errors.push(`…and ${missingOg - 5} more missing OG images`);
+  if (missingArchive > 5) errors.push(`…and ${missingArchive - 5} more missing archive links`);
   if (feed && !feed.includes('<feed')) errors.push('feed.xml does not look like Atom');
 
   console.log('SEO readiness check');
@@ -112,6 +137,7 @@ function main() {
   console.log(`  Static HTML gaps: ${missingHtml}`);
   console.log(`  OG image gaps: ${missingOg}`);
   console.log(`  Sitemap gaps: ${missingSitemap}`);
+  console.log(`  Archive gaps: ${missingArchive}`);
 
   if (warnings.length) {
     console.log('\nWarnings:');

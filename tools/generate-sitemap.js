@@ -52,6 +52,11 @@ function generateSitemap() {
         priority: '1.0'
     });
 
+    // Archive
+    urls.push({
+        loc: `${DOMAIN}/archive`
+    });
+
     // Note: do NOT include hash URLs like /#privacy — sitemap protocol forbids fragments
     // and Google may reject or fail to process the whole sitemap.
 
