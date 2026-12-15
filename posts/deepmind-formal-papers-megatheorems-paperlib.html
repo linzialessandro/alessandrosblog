@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Megatheorems and Machine-Checked Papers: How to Read DeepMind&#039;s Formal Papers — Alessandro's blog</title>
+  <meta name="description" content="On 5 December 2026 Google DeepMind released Formal Papers, about 25,000 AI-generated Lean 4 formalizations of published papers built on a shared library called ">
+
+  <link rel="canonical" href="https://alessandrosblog.it.eu.org/posts/deepmind-formal-papers-megatheorems-paperlib">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=30c277e8401d">
+  <link rel="stylesheet" href="../assets/css/style.css?v=30c277e8401d">
+  <link rel="stylesheet" href="../assets/css/static-post.css?v=30c277e8401d">
+  <link id="prism-theme" rel="stylesheet" href="../assets/vendor/prism/themes/prism.min.css">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Megatheorems and Machine-Checked Papers: How to Read DeepMind&#039;s Formal Papers">
+  <meta property="og:description" content="On 5 December 2026 Google DeepMind released Formal Papers, about 25,000 AI-generated Lean 4 formalizations of published papers built on a shared library called ">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alessandrosblog.it.eu.org/posts/deepmind-formal-papers-megatheorems-paperlib">
+  <meta property="og:site_name" content="Alessandro's blog">
+  <meta property="og:image" content="https://alessandrosblog.it.eu.org/assets/og/deepmind-formal-papers-megatheorems-paperlib.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Megatheorems and Machine-Checked Papers: How to Read DeepMind&#039;s Formal Papers">
+  <meta name="twitter:description" content="On 5 December 2026 Google DeepMind released Formal Papers, about 25,000 AI-generated Lean 4 formalizations of published papers built on a shared library called ">
+  <meta name="twitter:image" content="https://alessandrosblog.it.eu.org/assets/og/deepmind-formal-papers-megatheorems-paperlib.png">
+
+  <!-- Article Meta -->
+  <meta property="article:published_time" content="2026-12-14T20:00:00+01:00">
+  <meta property="article:modified_time" content="2026-12-14T20:00:00+01:00">
+  <meta property="article:tag" content="AI">
+  <meta property="article:tag" content="Mathematics">
+  <meta property="article:tag" content="Lean">
+  <meta property="article:tag" content="DeepMind">
+  <meta property="article:tag" content="Research">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Megatheorems and Machine-Checked Papers: How to Read DeepMind's Formal Papers",
+  "description": "On 5 December 2026 Google DeepMind released Formal Papers, about 25,000 AI-generated Lean 4 formalizations of published papers built on a shared library called PaperLib. This explainer shows how to read one entry: what formalization.yaml records, what a megatheorem is and why its statement is not checked by the kernel, and what the labels agent-reviewed and not-contacted mean, using two entries as worked examples.",
+  "image": [
+    "https://alessandrosblog.it.eu.org/assets/og/deepmind-formal-papers-megatheorems-paperlib.png"
+  ],
+  "datePublished": "2026-12-14T20:00:00+01:00",
+  "dateModified": "2026-12-14T20:00:00+01:00",
+  "author": {
+    "@type": "Person",
+    "name": "Alessandro Linzi"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Alessandro Linzi"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://alessandrosblog.it.eu.org/posts/deepmind-formal-papers-megatheorems-paperlib"
+  }
+}
+  </script>
+</head>
+<body class="static-post">
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="wrap">
+      <a href="/" class="nav-brand" style="display:flex;align-items:center;gap:0.85rem;text-decoration:none;color:inherit;">
+        <img src="../assets/logo.png" alt="" class="nav-avatar">
+        <span class="nav-name">Alessandro's blog</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="static-main">
+    <div class="wrap post-page-wrap">
+      <noscript>
+        <div class="noscript-note">
+          Static version of this post.
+          <a href="/#post/deepmind-formal-papers-megatheorems-paperlib">Open the interactive blog</a> if you enable JavaScript.
+        </div>
+      </noscript>
+
+      <article>
+        <header class="post-header">
+          <h1>Megatheorems and Machine-Checked Papers: How to Read DeepMind&#039;s Formal Papers</h1>
+          <div class="post-info">
+            <time datetime="2026-12-14T20:00:00+01:00">December 14, 2026</time>
+            <div class="tags"><span class="tag">AI</span><span class="tag">Mathematics</span><span class="tag">Lean</span><span class="tag">DeepMind</span><span class="tag">Research</span></div>
+          </div>
+        </header>
+
+        <div class="post-content">
+          <p>On 5 December 2026 Google DeepMind released Formal Papers, an open collection of Lean 4 formalizations of published mathematics and computer science, together with PaperLib, a shared library the formalizations are built on. The changelog in the project's README describes the initial release as "~25k formalized papers across 43 repositories", and says the formalizations, documentation and per-paper notes were generated autonomously by AI systems. <a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener noreferrer">[1]</a> A collection of this size invites a quick summary along the lines of "AI has verified tens of thousands of papers". The project's own documentation says something narrower, and the narrower version is more useful. This post walks through what a single entry in the collection records, using two entries as examples, and pays particular attention to one design choice: the <em>megatheorem</em>.</p>
+
+<h2>How the Collection Is Organized</h2>
+<p>The central repository, <code>formal-papers</code>, holds PaperLib and the tooling, not the papers. The formalized works live in separate repositories sharded by publication period, from <code>formal-papers-pre1500</code> to <code>formal-papers-2026</code>. Each work is a standalone Lean package with its own <code>lakefile.toml</code>, its Lean files and a metadata file called <code>formalization.yaml</code>. The README's example paths range from an arXiv preprint of 2024 to a proposition from Euclid's <em>Elements</em>. <a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener noreferrer">[1]</a></p>
+<p>PaperLib exists because formalizing a research paper usually needs background theory that is not yet in Mathlib. The README says PaperLib builds on Mathlib, TauCeti, cslib and cslib-frontier, that it is "broader and less curated" than those libraries, and that DeepMind will remove material from it as the upstream libraries come to cover it. The project only publishes formalizations of permissively licensed works, such as CC BY or public domain, and does not redistribute the works themselves. <a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener noreferrer">[1]</a></p>
+
+<h2>What a Megatheorem Is</h2>
+<p>Many papers cite a deep theorem from the literature and use it as a black box. Proving that theorem in Lean might require more missing theory than the paper itself. PaperLib handles this case by stating the cited result as a megatheorem: in the README's words, "a tagged declaration backed by a private Lean axiom". Declarations in PaperLib that depend on one are tagged <code>@[megatheorem_corollary]</code>. When a megatheorem is later proved, its axiom is discharged and the downstream theorems drop the dependency automatically. <a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener noreferrer">[1]</a></p>
+<p>The rules for agents working in the repository restrict what may become a megatheorem. According to <code>AGENTS.md</code>, only deep, cited, peer-reviewed published theorems qualify, stated atomically. The target paper's own results, results whose textbook proofs fit in a few modules, open conjectures and arXiv-only preprints may never be axiomatized; open conjectures and unrefereed preprints have to appear as explicit hypotheses instead. The axiom checker, <code>lake exe axioms</code>, accepts only Lean's three standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) plus the private axioms paired with a <code>@[megatheorem]</code> declaration, and it rejects <code>sorryAx</code>, <code>Lean.ofReduceBool</code>, <code>Lean.trustCompiler</code> and unpaired <code>axiom</code> declarations. <a href="https://github.com/google-deepmind/formal-papers/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">[2]</a></p>
+<p>To get a sense of scale, I counted the declarations introduced with the <code>megatheorem</code> command in the PaperLib sources at commit <a href="https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819" target="_blank" rel="noopener noreferrer">6fbdced</a> (11 December 2026) and found 186. That is a rough count from a text search, and the number will change as megatheorems are proved or added.</p>
+<p>This is an honest way to handle the gap. A megatheorem is visible: every formalized paper's <code>formalization.yaml</code> records, under <code>status.axioms</code>, the union of axiom dependencies across the whole paper, with megatheorems listed by their public theorem names. <a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener noreferrer">[1]</a> <code>AGENTS.md</code> adds that this list is machine-stamped from the compiled files and parity-checked, so it is not written by hand. <a href="https://github.com/google-deepmind/formal-papers/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">[2]</a> The README is equally direct about the cost. Megatheorem statements are unproved, so "any misformulation in a megatheorem statement is not caught by proof checking and could affect downstream results that depend on it". <a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener noreferrer">[1]</a></p>
+
+<h2>Reading One Entry Without Megatheorems</h2>
+<p>A useful first example is the formalization of a short note by Clemens Heuberger, Daniel Krenn and Gabriel F. Lipnik on recognisable series and regular sequences (arXiv:2201.13446). Its <code>formalization.yaml</code> records that version 5 of the preprint was formalized, that the method was "autonomous" with the model listed as Gemini 4, that <code>status.axioms</code> contains only the three standard Lean axioms, that <code>sorry_count</code> is 0, that the review status is "agent-reviewed" and that the authors were "not-contacted". <a href="https://github.com/google-deepmind/formal-papers-2022/blob/main/arxiv/2201.13446/formalization.yaml" target="_blank" rel="noopener noreferrer">[3]</a> The README for the entry then lists its divergences: one illustrative example from Section 3 is omitted, an extra illustrative witness is added, some lemmas are generalized from a field to an arbitrary semiring, and a base-<em>q</em> expansion function is made total with an explicit hypothesis <em>q</em> &ge; 2 wherever it is used. <a href="https://github.com/google-deepmind/formal-papers-2022/blob/main/arxiv/2201.13446/README.md" target="_blank" rel="noopener noreferrer">[4]</a></p>
+<p>Lipnik found the entry himself and wrote about it on 6 December. He reports that the paper is 8 pages long and the formalization 2,156 lines, and that "from what I can tell, the key definitions and our main result match the paper". He also draws the general conclusion: a passing build means a Lean statement follows from the listed axioms, and whether that statement is the theorem the authors proved "is still a human question". <a href="https://www.gabriellipnik.at/blog/2026-12-06-lean-formalisation/" target="_blank" rel="noopener noreferrer">[5]</a> That is the strongest kind of confirmation the collection can currently offer for a given paper, and it came from an author choosing to look, not from the pipeline.</p>
+
+<h2>Reading One Entry With Megatheorems</h2>
+<p>The second example is Benjamin Marsh's 2026 preprint "Cyclic Shuffle Groups: Universal Two-Transitivity and Complete Classification" (arXiv:2608.12526). Its <code>status.axioms</code> lists the three standard axioms and three PaperLib megatheorems, among them <code>PaperLib.MulAction.classification_doublyTransitive</code>. The review status is again "agent-reviewed" and the author was "not-contacted". <a href="https://github.com/google-deepmind/formal-papers-2026/blob/main/arxiv/2608.12526/formalization.yaml" target="_blank" rel="noopener noreferrer">[6]</a> The entry's README says the three megatheorems match the external theorems cited in Sections 7 and 8 of the paper, and its formalization notes section reads simply "None." <a href="https://github.com/google-deepmind/formal-papers-2026/blob/main/arxiv/2608.12526/README.md" target="_blank" rel="noopener noreferrer">[7]</a></p>
+<p>The megatheorem itself is a classification of every finite group acting faithfully and 2-transitively on a finite set of size at least 2: either the action has an affine decomposition of a specified kind, or it belongs to one of ten explicit almost simple families. Its docstring cites Cameron's 1981 survey "Finite permutation groups and finite simple groups", Cameron's textbook <em>Permutation Groups</em>, papers by Hering and Liebeck, and Dixon and Mortimer's textbook. <a href="https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/GroupTheory/FiniteSimpleGroup/DoublyTransitive.lean" target="_blank" rel="noopener noreferrer">[8]</a> So a reader who wants to trust the Lean version of Marsh's results has to accept two things the kernel does not check. The first is that Marsh's statements were translated faithfully, which is the same question as for Lipnik's paper. The second is that a long, multi-case classification theorem from the literature was transcribed correctly into a single Lean statement. If one of the ten families were stated wrongly, every proof built on it would still compile.</p>
+
+<h2>What the Metadata Vocabulary Tells You</h2>
+<p>The fields used in these files come from <code>formalization.yaml</code>, a self-reporting standard maintained under the mathlib-initiative organization. Its v0.4 schema lists the review statuses "unchecked", "agent-reviewed", "self-assessed", "peer-reviewed" and "author-verified", and the author endorsement values include "participated", "endorsed", "no-response", "not-contacted" and "declined". <a href="https://github.com/mathlib-initiative/formalization.yaml/blob/main/schema/v0.4.schema.json" target="_blank" rel="noopener noreferrer">[9]</a> Read against that scale, "agent-reviewed" and "not-contacted" are accurate labels for an early stage of checking. They say that the proofs compile and that a machine compared statements with the source, and nothing beyond that.</p>
+<p>DeepMind frames the release in the same terms. The README says "we expect there to be mistakes in the formalization process", that the formalization notes are mostly minor issues or translation mistakes by the AI pipeline and should not be read as claims of errors in the source papers, and that the goal is "to build reusable Lean libraries, not to audit the mathematical literature". It also states that there is no expectation that authors spend any time reviewing the formalizations, while welcoming issues and pull requests from those who do. <a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener noreferrer">[1]</a></p>
+
+<h2>What This Means in Practice</h2>
+<p>For a reader, the practical habit is to open <code>formalization.yaml</code> before the Lean files. The axiom list shows whether a paper rests on megatheorems, and the review and endorsement fields show who, if anyone, has compared the statements with the paper. An entry with only standard axioms still depends on its definitions and statements being faithful; an entry with megatheorems depends on that and on the transcription of each cited theorem.</p>
+<p>For authors of permissively licensed papers, the project gives a concrete way to help: check whether the main statement in the Lean file says what the paper says, and file a discrepancy report if it does not. Lipnik's post ends by suggesting that authors search the repositories for their names and check exactly this. <a href="https://www.gabriellipnik.at/blog/2026-12-06-lean-formalisation/" target="_blank" rel="noopener noreferrer">[5]</a></p>
+<p>For the library itself, megatheorems turn into a work list. <code>CONTRIBUTING.md</code> names proving an open megatheorem as one of the ways to improve PaperLib, <a href="https://github.com/google-deepmind/formal-papers/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">[10]</a> and each one discharged removes an unchecked assumption from every paper that uses it. That makes the collection's weakest points easy to find, which is a reasonable property for a corpus this large whose review so far has been done by agents.</p>
+
+<h2>Sources</h2>
+<ol>
+<li><a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener noreferrer">Google DeepMind, "Formal Papers &amp; PaperLib", README of google-deepmind/formal-papers (initial release 5 December 2026)</a></li>
+<li><a href="https://github.com/google-deepmind/formal-papers/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">Google DeepMind, AGENTS.md in google-deepmind/formal-papers</a></li>
+<li><a href="https://github.com/google-deepmind/formal-papers-2022/blob/main/arxiv/2201.13446/formalization.yaml" target="_blank" rel="noopener noreferrer">formalization.yaml for arXiv:2201.13446 (Heuberger, Krenn, Lipnik), google-deepmind/formal-papers-2022</a></li>
+<li><a href="https://github.com/google-deepmind/formal-papers-2022/blob/main/arxiv/2201.13446/README.md" target="_blank" rel="noopener noreferrer">README for arXiv:2201.13446, google-deepmind/formal-papers-2022</a></li>
+<li><a href="https://www.gabriellipnik.at/blog/2026-12-06-lean-formalisation/" target="_blank" rel="noopener noreferrer">Gabriel Lipnik, "An AI Agent Formalised Our Maths Paper in Lean 4. What Does That Actually Prove?", 6 December 2026</a></li>
+<li><a href="https://github.com/google-deepmind/formal-papers-2026/blob/main/arxiv/2608.12526/formalization.yaml" target="_blank" rel="noopener noreferrer">formalization.yaml for arXiv:2608.12526 (Marsh), google-deepmind/formal-papers-2026</a></li>
+<li><a href="https://github.com/google-deepmind/formal-papers-2026/blob/main/arxiv/2608.12526/README.md" target="_blank" rel="noopener noreferrer">README for arXiv:2608.12526, google-deepmind/formal-papers-2026</a></li>
+<li><a href="https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/GroupTheory/FiniteSimpleGroup/DoublyTransitive.lean" target="_blank" rel="noopener noreferrer">PaperLib/GroupTheory/FiniteSimpleGroup/DoublyTransitive.lean at commit 6fbdced</a></li>
+<li><a href="https://github.com/mathlib-initiative/formalization.yaml/blob/main/schema/v0.4.schema.json" target="_blank" rel="noopener noreferrer">mathlib-initiative, formalization.yaml v0.4 JSON schema</a></li>
+<li><a href="https://github.com/google-deepmind/formal-papers/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Google DeepMind, CONTRIBUTING.md in google-deepmind/formal-papers</a></li>
+</ol>
+
+        </div>
+      </article>
+
+      <div class="read-more">
+        <a href="/#post/deepmind-formal-papers-megatheorems-paperlib">View on blog →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/vendor/prism/prism.js"></script>
+  <script src="../assets/vendor/prism/components/prism-markup.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-css.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-clike.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-javascript.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-python.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-bash.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-json.min.js"></script>
+  <script>
+    (function () {
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var link = document.getElementById('prism-theme');
+      if (link) {
+        link.href = dark
+          ? '../assets/vendor/prism/themes/prism-tomorrow.min.css'
+          : '../assets/vendor/prism/themes/prism.min.css';
+      }
+      if (window.Prism) Prism.highlightAll();
+    })();
+  </script>
+</body>
+</html>
