@@ -47,7 +47,53 @@ function toLatexBodyViaPandoc(html) {
   // do not increment a counter. memoir's longtable treats LTcaptype
   // as a counter name and then errors with "No counter 'none'".
   latex = latex.replace(/\\def\\LTcaptype\{none\}/g, "");
-  return latex;
+  return breakableInlineCode(latex);
+}
+
+// Let inline code break after underscores, dots, slashes, and hyphens, so long identifiers
+// in prose move to the next line instead of running past the margin.
+// Command names inside the code (for example \textless{} or \_) are skipped,
+// except \_ itself, which is the underscore.
+function breakableInlineCode(latex) {
+  const tag = "\\texttt{";
+  let out = "";
+  let i = 0;
+  for (;;) {
+    const j = latex.indexOf(tag, i);
+    if (j < 0) {
+      out += latex.slice(i);
+      return out;
+    }
+    out += latex.slice(i, j + tag.length);
+    let k = j + tag.length;
+    let depth = 1;
+    let body = "";
+    while (k < latex.length && depth > 0) {
+      const ch = latex[k];
+      if (ch === "\\") {
+        const next = latex[k + 1] ?? "";
+        if (/[A-Za-z]/.test(next)) {
+          let m = k + 1;
+          while (m < latex.length && /[A-Za-z]/.test(latex[m])) m++;
+          body += latex.slice(k, m);
+          k = m;
+          continue;
+        }
+        body += latex.slice(k, k + 2);
+        if (next === "_") body += "\\allowbreak{}";
+        k += 2;
+        continue;
+      }
+      if (ch === "{") depth++;
+      if (ch === "}") depth--;
+      if (depth === 0) break;
+      body += ch;
+      if (ch === "." || ch === "/" || ch === "-") body += "\\allowbreak{}";
+      k++;
+    }
+    out += body + "}";
+    i = k + 1;
+  }
 }
 
 function memoirDoc({ title, bodyLatex }) {
@@ -87,6 +133,16 @@ function memoirDoc({ title, bodyLatex }) {
 \usepackage[hidelinks]{hyperref}
 % Allow long URLs / path segments to break at line ends (needs texlive-latex-extra / xurl)
 \usepackage{xurl}
+% Wrap long lines in code blocks instead of letting them run off the page.
+% Continuation lines keep the original indentation plus a hanging indent.
+\usepackage{fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{%
+  breaklines,
+  breakanywhere,
+  breakautoindent=true,
+  breakindent=2em,
+  breaksymbolleft={},
+}
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
@@ -98,6 +154,10 @@ function memoirDoc({ title, bodyLatex }) {
     \raisebox{-1.5cm}{\hspace{\paperwidth}\hspace{-2.5cm}\includegraphics[width=1.5cm]{logo.png}}%
   }
 }
+
+% Allow a loose line rather than an overfull one when a long word or code token
+% cannot fit; used only on an extra pass, so normal paragraphs are unchanged.
+\setlength{\emergencystretch}{3em}
 
 \begin{document}
 

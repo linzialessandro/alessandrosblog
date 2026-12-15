@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>When a Saved Browser Still Asks You to Sign In — Alessandro's blog</title>
+  <meta name="description" content="A small Chrome and Playwright lab separates a saved browser profile from the website session that authorizes a weekly task. The profile sends the same cookie be">
+
+  <link rel="canonical" href="https://alessandrosblog.it.eu.org/posts/when-a-saved-browser-still-asks-you-to-sign-in">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=30c277e8401d">
+  <link rel="stylesheet" href="../assets/css/style.css?v=30c277e8401d">
+  <link rel="stylesheet" href="../assets/css/static-post.css?v=30c277e8401d">
+  <link id="prism-theme" rel="stylesheet" href="../assets/vendor/prism/themes/prism.min.css">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="When a Saved Browser Still Asks You to Sign In">
+  <meta property="og:description" content="A small Chrome and Playwright lab separates a saved browser profile from the website session that authorizes a weekly task. The profile sends the same cookie be">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alessandrosblog.it.eu.org/posts/when-a-saved-browser-still-asks-you-to-sign-in">
+  <meta property="og:site_name" content="Alessandro's blog">
+  <meta property="og:image" content="https://alessandrosblog.it.eu.org/assets/og/when-a-saved-browser-still-asks-you-to-sign-in.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="When a Saved Browser Still Asks You to Sign In">
+  <meta name="twitter:description" content="A small Chrome and Playwright lab separates a saved browser profile from the website session that authorizes a weekly task. The profile sends the same cookie be">
+  <meta name="twitter:image" content="https://alessandrosblog.it.eu.org/assets/og/when-a-saved-browser-still-asks-you-to-sign-in.png">
+
+  <!-- Article Meta -->
+  <meta property="article:published_time" content="2026-12-15T14:30:00Z">
+  <meta property="article:modified_time" content="2026-12-15T14:30:00Z">
+  <meta property="article:tag" content="Automation">
+  <meta property="article:tag" content="Testing">
+  <meta property="article:tag" content="Reliability">
+  <meta property="article:tag" content="Software Engineering">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "When a Saved Browser Still Asks You to Sign In",
+  "description": "A small Chrome and Playwright lab separates a saved browser profile from the website session that authorizes a weekly task. The profile sends the same cookie before and after a simulated server-side revocation, but the page changes from a report to a sign-in prompt.",
+  "image": [
+    "https://alessandrosblog.it.eu.org/assets/og/when-a-saved-browser-still-asks-you-to-sign-in.png"
+  ],
+  "datePublished": "2026-12-15T14:30:00Z",
+  "dateModified": "2026-12-15T14:30:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Alessandro Linzi"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Alessandro Linzi"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://alessandrosblog.it.eu.org/posts/when-a-saved-browser-still-asks-you-to-sign-in"
+  }
+}
+  </script>
+</head>
+<body class="static-post">
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="wrap">
+      <a href="/" class="nav-brand" style="display:flex;align-items:center;gap:0.85rem;text-decoration:none;color:inherit;">
+        <img src="../assets/logo.png" alt="" class="nav-avatar">
+        <span class="nav-name">Alessandro's blog</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="static-main">
+    <div class="wrap post-page-wrap">
+      <noscript>
+        <div class="noscript-note">
+          Static version of this post.
+          <a href="/#post/when-a-saved-browser-still-asks-you-to-sign-in">Open the interactive blog</a> if you enable JavaScript.
+        </div>
+      </noscript>
+
+      <article>
+        <header class="post-header">
+          <h1>When a Saved Browser Still Asks You to Sign In</h1>
+          <div class="post-info">
+            <time datetime="2026-12-15T14:30:00Z">December 15, 2026</time>
+            <div class="tags"><span class="tag">Automation</span><span class="tag">Testing</span><span class="tag">Reliability</span><span class="tag">Software Engineering</span></div>
+          </div>
+        </header>
+
+        <div class="post-content">
+          <p>Say you open the same vendor report every Friday. Last week you left it open in a saved Chrome profile. This week the profile comes back with the right preference, but the portal asks you to sign in. A browser agent may treat that as a failure to load the report and try reloading. For this failure, the useful question is whether the website still accepts the session the browser presents.</p><p>A browser can keep a persistent cookie and send it on the next request. The site decides what that cookie currently authorizes. To see the distinction without a portal account, I made a tiny stand-in that returns either a report or a sign-in prompt. Playwright handles the requests before they leave Chrome. The experiment uses a fictitious HTTPS origin and never transmits or reads a real credential.</p><h2>The same profile, four observations</h2><p>I used a disposable Chrome profile. The setup route placed a synthetic cookie with a one-hour lifetime and saved a report preference in local storage. The report route then looked for that cookie and checked one flag representing whether the site still accepts the session. The last step changes only that flag and makes the same request again.</p><ul><li><strong>Fresh profile.</strong> The report route receives no cookie. The preference is absent. The response is 401 and the page says “Sign in again.”</li><li><strong>After setup.</strong> The report route receives the cookie and the preference is present. The response is 200 and the page displays “Weekly report.”</li><li><strong>Profile reopened with the session accepted.</strong> The same cookie and preference are still present. The response is 200 and the page displays “Weekly report.”</li><li><strong>Same profile after simulated revocation.</strong> The cookie and preference are still present. The response is 401 and the page says “Sign in again.”</li></ul><p>This model implements revocation by flipping a boolean. The response deliberately leaves the cookie in place so the last row isolates the decision made on the server side. A real portal may clear the cookie, redirect to sign-in, or render a sign-in flow with HTTP 200. The browser keeps the same stored preference in the last two rows, and the report route receives the same cookie.</p><h2>Reproduce with a local Chrome profile</h2><p>Save the code below as <code>session-boundary.cjs</code> in a scratch directory. Install Playwright there with <code>npm install playwright@1.65.2</code> and use an existing Google Chrome installation. Run both commands with the same previously unused profile directory. The first command closes Chrome after setup. The second starts it again and fails if any expected result differs.</p><pre><code class="language-none">node session-boundary.cjs prepare ./profile-fixture
+node session-boundary.cjs reopen ./profile-fixture
+</code></pre><p>The optional <code>SESSION_LAB_CDP</code> branch runs the same fixture on a disposable remote Chrome you control. Set it only in the process environment, run the prepare phase, pause and resume that browser, then run the reopen phase against the same browser. The endpoint grants browser control, so keep it private and revoke it after the run.</p><pre><code class="language-none">const assert = require(&quot;node:assert/strict&quot;);
+const { chromium } = require(&quot;playwright&quot;);
+
+const origin = &quot;https://saved-profile.example.test&quot;;
+const ticket = &quot;lab_ticket=synthetic&quot;;
+const preference = &quot;weekly-report&quot;;
+
+async function runFixture(context, phase) {
+  let validOnServer = true;
+  let lastRequestHadCookie = false;
+  await context.route(origin + &quot;/**&quot;, async route =&gt; {
+    const pathname = new URL(route.request().url()).pathname;
+    if (pathname === &quot;/prepare&quot;) {
+      await route.fulfill({
+        contentType: &quot;text/html&quot;,
+        headers: {
+          &quot;cache-control&quot;: &quot;no-store&quot;,
+          &quot;set-cookie&quot;: ticket + &quot;; Max-Age=3600; Path=/; Secure; HttpOnly; SameSite=Lax&quot;,
+        },
+        body: &#039;&lt;script&gt;localStorage.setItem(&quot;report&quot;, &quot;weekly-report&quot;);&lt;/script&gt;&#039;,
+      });
+      return;
+    }
+    if (pathname !== &quot;/report&quot;) {
+      await route.fulfill({ status: 404, body: &quot;Fixture route missing&quot; });
+      return;
+    }
+    const headers = await route.request().allHeaders();
+    lastRequestHadCookie = (headers.cookie ?? &quot;&quot;).split(/;\s*/).includes(ticket);
+    const authorized = lastRequestHadCookie &amp;&amp; validOnServer;
+    await route.fulfill({
+      status: authorized ? 200 : 401,
+      contentType: &quot;text/html&quot;,
+      headers: { &quot;cache-control&quot;: &quot;no-store&quot; },
+      body: authorized ? &quot;&lt;h1&gt;Weekly report&lt;/h1&gt;&quot; : &quot;&lt;h1&gt;Sign in again&lt;/h1&gt;&quot;,
+    });
+  });
+
+  const page = await context.newPage();
+  try {
+    async function inspect() {
+      const response = await page.goto(origin + &quot;/report&quot;);
+      return {
+        status: response.status(),
+        serverSawCookie: lastRequestHadCookie,
+        preference: await page.evaluate(() =&gt; localStorage.getItem(&quot;report&quot;)),
+        heading: await page.locator(&quot;h1&quot;).textContent(),
+      };
+    }
+
+    const valid = {
+      status: 200, serverSawCookie: true, preference, heading: &quot;Weekly report&quot;,
+    };
+
+    if (phase === &quot;prepare&quot;) {
+      const empty = await inspect();
+      assert.deepEqual(empty, {
+        status: 401, serverSawCookie: false, preference: null, heading: &quot;Sign in again&quot;,
+      });
+      await page.goto(origin + &quot;/prepare&quot;);
+      const prepared = await inspect();
+      assert.deepEqual(prepared, valid);
+      return { empty, prepared };
+    }
+
+    const restored = await inspect();
+    assert.deepEqual(restored, valid);
+    validOnServer = false;
+    const denied = await inspect();
+    assert.deepEqual(denied, {
+      status: 401, serverSawCookie: true, preference, heading: &quot;Sign in again&quot;,
+    });
+    return { restored, denied };
+  } finally {
+    await page.close();
+  }
+}
+
+async function main() {
+  const phase = process.argv[2];
+  const profile = process.argv[3];
+  assert([&quot;prepare&quot;, &quot;reopen&quot;].includes(phase), &quot;Use prepare or reopen&quot;);
+  const endpoint = process.env.SESSION_LAB_CDP;
+  if (endpoint) {
+    const browser = await chromium.connectOverCDP(endpoint, { noDefaults: true, timeout: 20000 });
+    try {
+      const result = await runFixture(browser.contexts()[0], phase);
+      console.log(JSON.stringify(result, null, 2));
+    } finally {
+      await browser.close();
+    }
+    return;
+  }
+
+  assert(profile, &quot;Pass a temporary local profile path&quot;);
+  const context = await chromium.launchPersistentContext(profile, { channel: &quot;chrome&quot; });
+  try {
+    const result = await runFixture(context, phase);
+    console.log(JSON.stringify(result, null, 2));
+  } finally {
+    await context.close();
+  }
+}
+
+main().catch(error =&gt; {
+  console.error(process.env.SESSION_LAB_CDP ? &quot;Hosted fixture failed&quot; : error);
+  process.exitCode = 1;
+});
+</code></pre><h2>What I would check before running the weekly task</h2><p>Look for one reliable signed-in signal on a page the task needs, such as the report heading or its account indicator. Use the signal before performing writes or downloads. If the expected content is missing and a sign-in screen appears, stop and pass the session back to the person who owns the account. A preference that already has the right value tells you something about the profile. The expected report content tells you whether the task can proceed.</p><p>The result also helps when deciding what to debug. If the preference and cookie are both missing, first check that you reopened the profile you meant to use. If the same cookie arrived but the site stopped accepting it, check the site&#039;s sign-in flow. In production, make that distinction using authorized test accounts, a response or redirect you control, and a content assertion. Record observations such as “cookie present” without collecting cookie values.</p><p>I reproduced all four observations with local Chrome and again with an explicitly paused and resumed hosted Chrome. The hosted instance blocked outbound website traffic, and Playwright supplied the same fixture in both runs. No actual sign-in, website account, or timing policy was tested. I work on Cloudbrowser, which supplied the <a href="https://cloudbrowser.tv/virtual-browser" target="_blank" rel="noopener noreferrer">saved virtual browser used for the hosted run</a>. Codex helped write and verify this experiment and prepare the article. The local reproduction is available to anyone with Chrome and Playwright.</p>
+<p><strong>Contributor:</strong> Zuch Huang</p>
+<p>Read more here: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></p>
+        </div>
+      </article>
+
+      <div class="read-more">
+        <a href="/#post/when-a-saved-browser-still-asks-you-to-sign-in">View on blog →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/vendor/prism/prism.js"></script>
+  <script src="../assets/vendor/prism/components/prism-markup.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-css.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-clike.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-javascript.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-python.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-bash.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-json.min.js"></script>
+  <script>
+    (function () {
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var link = document.getElementById('prism-theme');
+      if (link) {
+        link.href = dark
+          ? '../assets/vendor/prism/themes/prism-tomorrow.min.css'
+          : '../assets/vendor/prism/themes/prism.min.css';
+      }
+      if (window.Prism) Prism.highlightAll();
+    })();
+  </script>
+</body>
+</html>
