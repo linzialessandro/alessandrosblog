@@ -87,6 +87,16 @@ function memoirDoc({ title, bodyLatex }) {
 \usepackage[hidelinks]{hyperref}
 % Allow long URLs / path segments to break at line ends (needs texlive-latex-extra / xurl)
 \usepackage{xurl}
+% Wrap long lines in code blocks instead of letting them run off the page.
+% Continuation lines keep the original indentation plus a hanging indent.
+\usepackage{fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{%
+  breaklines,
+  breakanywhere,
+  breakautoindent=true,
+  breakindent=2em,
+  breaksymbolleft={},
+}
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
