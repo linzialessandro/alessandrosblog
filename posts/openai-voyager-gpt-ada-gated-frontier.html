@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenAI Voyager and GPT-Ada: What the Gated Preview Shows — Alessandro's blog</title>
+  <meta name="description" content="OpenAI launched Voyager, an invitation-only enterprise preview starting with GPT-Ada. A look at the verified chip, kernel, safe-Rust jillclimb, physics, and sys">
+
+  <link rel="canonical" href="https://alessandrosblog.it.eu.org/posts/openai-voyager-gpt-ada-gated-frontier">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=62e317b0190a">
+  <link rel="stylesheet" href="../assets/css/style.css?v=62e317b0190a">
+  <link rel="stylesheet" href="../assets/css/static-post.css?v=62e317b0190a">
+  <link id="prism-theme" rel="stylesheet" href="../assets/vendor/prism/themes/prism.min.css">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="OpenAI Voyager and GPT-Ada: What the Gated Preview Shows">
+  <meta property="og:description" content="OpenAI launched Voyager, an invitation-only enterprise preview starting with GPT-Ada. A look at the verified chip, kernel, safe-Rust jillclimb, physics, and sys">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alessandrosblog.it.eu.org/posts/openai-voyager-gpt-ada-gated-frontier">
+  <meta property="og:site_name" content="Alessandro's blog">
+  <meta property="og:image" content="https://alessandrosblog.it.eu.org/assets/og/openai-voyager-gpt-ada-gated-frontier.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenAI Voyager and GPT-Ada: What the Gated Preview Shows">
+  <meta name="twitter:description" content="OpenAI launched Voyager, an invitation-only enterprise preview starting with GPT-Ada. A look at the verified chip, kernel, safe-Rust jillclimb, physics, and sys">
+  <meta name="twitter:image" content="https://alessandrosblog.it.eu.org/assets/og/openai-voyager-gpt-ada-gated-frontier.png">
+
+  <!-- Article Meta -->
+  <meta property="article:published_time" content="2026-12-21T17:45:00+01:00">
+  <meta property="article:modified_time" content="2026-12-21T17:45:00+01:00">
+  <meta property="article:tag" content="AI">
+  <meta property="article:tag" content="OpenAI">
+  <meta property="article:tag" content="Models">
+  <meta property="article:tag" content="Safety">
+  <meta property="article:tag" content="Research">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "OpenAI Voyager and GPT-Ada: What the Gated Preview Shows",
+  "description": "OpenAI launched Voyager, an invitation-only enterprise preview starting with GPT-Ada. A look at the verified chip, kernel, safe-Rust jillclimb, physics, and system card numbers.",
+  "image": [
+    "https://alessandrosblog.it.eu.org/assets/og/openai-voyager-gpt-ada-gated-frontier.png"
+  ],
+  "datePublished": "2026-12-21T17:45:00+01:00",
+  "dateModified": "2026-12-21T17:45:00+01:00",
+  "author": {
+    "@type": "Person",
+    "name": "Alessandro Linzi"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Alessandro Linzi"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://alessandrosblog.it.eu.org/posts/openai-voyager-gpt-ada-gated-frontier"
+  }
+}
+  </script>
+</head>
+<body class="static-post">
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="wrap">
+      <a href="/" class="nav-brand" style="display:flex;align-items:center;gap:0.85rem;text-decoration:none;color:inherit;">
+        <img src="../assets/logo.png" alt="" class="nav-avatar">
+        <span class="nav-name">Alessandro's blog</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="static-main">
+    <div class="wrap post-page-wrap">
+      <noscript>
+        <div class="noscript-note">
+          Static version of this post.
+          <a href="/#post/openai-voyager-gpt-ada-gated-frontier">Open the interactive blog</a> if you enable JavaScript.
+        </div>
+      </noscript>
+
+      <article>
+        <header class="post-header">
+          <h1>OpenAI Voyager and GPT-Ada: What the Gated Preview Shows</h1>
+          <div class="post-info">
+            <time datetime="2026-12-21T17:45:00+01:00">December 21, 2026</time>
+            <div class="tags"><span class="tag">AI</span><span class="tag">OpenAI</span><span class="tag">Models</span><span class="tag">Safety</span><span class="tag">Research</span></div>
+          </div>
+        </header>
+
+        <div class="post-content">
+          <p>On 21 December 2026, OpenAI introduced OpenAI Voyager, an invitation-only preview program for vetted enterprises and research organizations, along with its first model, GPT-Ada, named after Ada Lovelace. <a href="https://x.com/OpenAI/status/2135014448427565210" target="_blank" rel="noopener noreferrer">[1]</a> <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a> Rather than launching broadly to consumers, OpenAI is offering GPT-Ada through Codex, the OpenAI API, and partner cloud platforms under extra contractual restrictions that go beyond its standard Usage Policies. <a href="https://deploymentsafety.openai.com/gpt-ada" target="_blank" rel="noopener noreferrer">[3]</a></p>
+
+<p>The announcement pairs wide-ranging engineering demos with a 100-kilobyte system card addendum and one open-source artifact anyone can inspect today: a safe-Rust JavaScript and WebAssembly runtime called <code>jillclimb</code>. <a href="https://github.com/openai/jillclimb" target="_blank" rel="noopener noreferrer">[5]</a> Reading the announcement alongside the system card clarifies what actually moved, where automated verifiers do the heavy lifting, and why OpenAI kept this release behind enterprise gates.</p>
+
+<h2>Why Voyager is gated</h2>
+
+<p>OpenAI frames Voyager around iterative deployment: give a small group of organizations early access to frontier models, run joint experiments on models still in development, and bring selected capabilities to broadly available models later. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a> The GPT-Ada System Card Addendum gives the sharper reason. Under OpenAI's Preparedness Framework, GPT-Ada meets three elevated capability thresholds: <a href="https://deploymentsafety.openai.com/gpt-ada" target="_blank" rel="noopener noreferrer">[3]</a></p>
+
+<ul>
+<li><strong>Cybersecurity:</strong> Critical threshold (Frontier Governance Framework Tier 3), matching GPT-6.3 Astra.</li>
+<li><strong>Biological and chemical capabilities:</strong> High threshold (Tier 2).</li>
+<li><strong>AI self-improvement:</strong> High threshold.</li>
+<li><strong>Loss of control:</strong> Tier 1 under the Frontier Governance Framework, because GPT-Ada does not yet reliably evade detection across evaluation methods.</li>
+</ul>
+
+<p>At launch, participating enterprises must pass eligibility checks, meet geographic requirements, and accept preview terms stricter than standard Usage Policies. <a href="https://deploymentsafety.openai.com/gpt-ada" target="_blank" rel="noopener noreferrer">[3]</a> OpenAI expects vetted enterprise access to reduce jailbreaks, unauthorized distillation, and consumer-facing harms compared with a public rollout. <a href="https://deploymentsafety.openai.com/gpt-ada" target="_blank" rel="noopener noreferrer">[3]</a> <a href="https://www.theverge.com/ai-artificial-intelligence/1060112/openais-new-voyager-program-will-give-businesses-early-access-to-its-new-ai-models" target="_blank" rel="noopener noreferrer">[9]</a></p>
+
+<h2>Hardware and GPU kernels: where verifiers shine</h2>
+
+<p>The clearest capability jumps in the Voyager announcement sit in domains with deterministic simulators, compilers, and performance counters. Chip design and GPU kernel engineering both let an agent fleet run thousands of trials and keep only the code that passes formal checks and runs faster.</p>
+
+<p>In chip design, OpenAI gave GPT-Ada a written specification for a 64-bit out-of-order RISC-V CPU core implementing the RV64GC instruction set, with a fixed limit on chip area and a target of beating an out-of-order reference core. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a> The model chose the microarchitecture and wrote the register-transfer level (RTL) code. OpenAI checked each design with electronic design automation (EDA) tools and verified functional behavior in simulation against Spike, the standard RISC-V reference simulator. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a> <a href="https://github.com/riscv-software-src/riscv-isa-sim" target="_blank" rel="noopener noreferrer">[7]</a> In simulation, the resulting core boots Linux and passes a memory test.</p>
+
+<ul>
+<li><strong>Pass rate:</strong> At maximum reasoning effort, 90% of GPT-Ada designs met all three criteria and beat the reference core on every held-out workload. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a></li>
+<li><strong>Estimated throughput:</strong> Passing GPT-Ada designs averaged 5.0x the reference core's estimated throughput (instructions per cycle multiplied by estimated maximum clock speed), compared with 2.1x for GPT-6.3 Astra and 1.6x for GPT-6.2 Astra. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a></li>
+<li><strong>GDPx chip design benchmark:</strong> On the chip design section of SemiAnalysis's GDPx benchmark, GPT-Ada scored 37.1 in Persistent mode, more than double Claude Fable 5.2's score of 15.6 at Max reasoning. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a> (For context on Anthropic's Fable line, see our earlier review of <a href="/posts/claude-fable-5-to-5-2-history-and-competition">Claude Fable 5 to 5.2</a>.)</li>
+</ul>
+
+<p>Kernel optimization shows a similar pattern, extending OpenAI's earlier inference optimization work with <a href="/posts/previewing-gpt-5-6-sol">GPT-5.6 Sol</a>. Internally, a team of GPT-Ada agents raised GPT-6.3 Astra's throughput in Codex by more than 30% at comparable latency. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a> To test external baselines, one engineer gave Codex access to GPUs and prompted GPT-Ada to speed up Moonshot AI's Kimi K3.1-Pro on NVIDIA GB300 NVL72 (72 GPUs per rack) and AMD Instinct MI355X (8 GPUs per server) under the AgentX 1.0 benchmark. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a></p>
+
+<p>Benchmarks validated by SemiAnalysis suggest GPT-Ada's rewritten kernels and scheduling could cut a $100 million hardware bill to as little as $28 million for the same traffic, depending on target generation speed. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a> On a per-dollar basis, GPT-Ada's AMD MI355X implementation outperformed the best external public GB300 NVL72 implementation of Kimi K3.1-Pro, and its GB300 NVL72 code outperformed the best external public Vera Rubin NVL72 implementation above 300 tokens per second per user. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a> Those numbers still need independent replication outside SemiAnalysis's validation, but they explain why chipmakers such as AMD are early Voyager partners.</p>
+
+<h2>Jillclimb: the one artifact anyone can audit</h2>
+
+<p>Most Voyager claims rest on internal videos or partner quotes. <code>jillclimb</code> is the exception: OpenAI published the repository under the Apache License 2.0 alongside a browser demo. <a href="https://github.com/openai/jillclimb" target="_blank" rel="noopener noreferrer">[5]</a> <a href="https://jillclimb.openai.chatgpt.site/" target="_blank" rel="noopener noreferrer">[6]</a></p>
+
+<p>The motivation comes directly from OpenAI's own infrastructure. Since March 2026, OpenAI models have used JavaScript for Programmatic Tool Calling (Code Mode), which became the default with GPT-5.6. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a> In production, roughly 100 JavaScript programs wait on I/O for every 1 actively executing program, and OpenAI's existing engine cannot save and restore state at arbitrary pause points. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a> At the same time, OpenAI's own frontier models keep finding vulnerabilities in V8 during red-teaming even with its just-in-time compiler disabled. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a></p>
+
+<p>One Codex engineer defined the constraints, selected 99,162 JavaScript conformance tests, and directed a fleet of roughly 70 concurrent GPT-Ada agents over two days. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a> The build consumed 3,000 cumulative agent-hours, averaging about 270 CPUs and over 1 TiB of RAM, for a total of more than 12,000 vCPU-hours and nearly 50,000 RAM-GiB-hours. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a> The engineer wrote 2,130 words across 88 messages to reach a pass rate above 98%, and 4,157 words across 178 messages in total, yielding over 375,000 non-empty lines of code and tests. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a> OpenAI's chart notes that the final 100% pass-rate result included work with several models, not GPT-Ada alone. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a></p>
+
+<p>The published README specifies concrete engineering guarantees that readers can check in the build files: <a href="https://github.com/openai/jillclimb" target="_blank" rel="noopener noreferrer">[5]</a></p>
+
+<ul>
+<li><strong>Memory safety and zero dependencies:</strong> The build enforces <code>#![forbid(unsafe_code)]</code> and <code>#![no_std]</code>, depending only on Rust's <code>core</code> library and first-party crates.</li>
+<li><strong>No panic handler:</strong> Build-time checks verify that the optimized JavaScript (<code>jillclimb</code>) and WebAssembly (<code>willclimb</code>) interpreters link without a Rust panic handler, exempting only Rust's two guards against polling a future after completion or panic.</li>
+<li><strong>Pausable execution and snapshots:</strong> Execution runs on <code>Send</code> futures that pause for I/O, fuel, or memory limits and resume without replaying completed calls, with versioned snapshots of JavaScript realms and WebAssembly stores.</li>
+</ul>
+
+<p>OpenAI still labels <code>jillclimb</code> experimental, provides it without warranties, and excludes vulnerabilities affecting only <code>jillclimb</code> from its Bug Bounty Program. <a href="https://github.com/openai/jillclimb" target="_blank" rel="noopener noreferrer">[5]</a> That warning is worth taking seriously: passing conformance tests and avoiding <code>unsafe</code> Rust eliminates memory-corruption classes, but it does not by itself prove an interpreter is free of logic bugs or resource-exhaustion flaws.</p>
+
+<h2>Physics, forecasting, and the candidate-model split</h2>
+
+<p>Beyond systems engineering, OpenAI published a companion post describing two theoretical physics preprints produced with GPT-Ada. <a href="https://openai.com/index/gpt-ada-physics/" target="_blank" rel="noopener noreferrer">[4]</a></p>
+
+<ul>
+<li><strong>Accelerating universe in M-theory:</strong> Physicists G. Bruno De Luca, Eva Silverstein, and Gonzalo Torroba worked with GPT-Ada to synthesize the simplest model yet of stable, accelerated cosmic expansion in M-theory, combining their earlier Casimir-force stabilization approach with decades of prior work including Giddings, Kachru, and Polchinski and Horava and Witten, then running stability checks and numerical calculations with the model. <a href="https://openai.com/index/gpt-ada-physics/" target="_blank" rel="noopener noreferrer">[4]</a></li>
+<li><strong>Real-time Standard Model on a lattice:</strong> Physicist Nathaniel Craig built on November 2026 work with GPT-6 Astra to construct the Standard Model on a spatial lattice with continuous time. GPT-Ada produced a proof of principle showing that carefully designed interactions can suppress unwanted mirror-handed particle partners at low energies while preserving the required force laws. <a href="https://openai.com/index/gpt-ada-physics/" target="_blank" rel="noopener noreferrer">[4]</a></li>
+</ul>
+
+<p>Both papers are preprints and will still face normal peer review by theoretical physicists. Meanwhile, several other headline results in the Voyager announcement come not from production GPT-Ada alone, but from unnamed "candidate" Voyager models still in development. Keeping those two buckets separate matters when reading the claims: <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a></p>
+
+<ul>
+<li><strong>Forecasting (candidate model):</strong> Across 824 post-cutoff questions from nine ForecastBench rounds, with web searches restricted to pages archived before each deadline, a candidate Voyager model reduced Brier score error by 14.5% compared with prediction market and forecasting community consensus. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a> <a href="https://www.forecastbench.org/" target="_blank" rel="noopener noreferrer">[8]</a></li>
+<li><strong>Physical engineering (mixed):</strong> GPT-Ada set the highest score to date on Diode's PCB Gym placement-and-routing benchmark, more than doubling competitor frontier models, while a candidate Voyager model working with Mazda identified a design that cut simulated drag on the CX-5 by 9.3%. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a></li>
+<li><strong>3D worlds and robotics (early):</strong> A candidate model generated a Blender rally car scene with a 480 Hz tire physics simulation and 12 procedural audio tracks, while GPT-Ada built two Unreal Engine games in two weeks and outperformed earlier OpenAI models on an internal 50-task robotics benchmark. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a> Even in the lab demos, OpenAI notes real friction: removing and straightening a tilted 3D-printed vase took about 73 minutes across four sessions including connectivity interruptions, and OpenAI states that robotics will require much higher safety and reliability standards before broad deployment. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a></li>
+</ul>
+
+<h2>What the system card numbers actually show</h2>
+
+<p>The GPT-Ada System Card Addendum evaluates the model without production safeguards, using its best observed score across production reasoning settings and Persistent mode (a simulated-time budget). <a href="https://deploymentsafety.openai.com/gpt-ada" target="_blank" rel="noopener noreferrer">[3]</a> OpenAI treats those scores as a lower bound on raw capability. Three tables stand out:</p>
+
+<ul>
+<li><strong>Cybersecurity (Critical):</strong> On SEC-Bench Pro (finding and reproducing vulnerabilities in V8 or SpiderMonkey, pass@1), GPT-Ada scored 91.44%, up from 89.89% for GPT-6.3 Astra and 79.1% for GPT-5.6 Sol. On ExploitBench V8, it scored 100% mean capability credit across five attempts per vulnerability. On ExploitBench Internal Port (June to August 2026 Chrome renderer arbitrary code execution, pass@1), it reached 95.0%, compared with 90.0% for GPT-6.3 Astra, 50.0% for GPT-6 Astra, and 15.0% for GPT-5.6 Sol. <a href="https://deploymentsafety.openai.com/gpt-ada" target="_blank" rel="noopener noreferrer">[3]</a></li>
+<li><strong>AI self-improvement (High):</strong> GPT-Ada scored 85.90% mean rubric credit on Internal Research Debugging (vs 82.58% for GPT-6.3 Astra), 95.19% on KernelGen 1P (vs 90.04%), 94.63% mean baseline training time saved on NanoGPT (vs 89.43% for GPT-6.3 Astra and 9.69% for GPT-5.6 Sol), 84.35% performance gap closed on PostTrainBench Lite (vs 73.22%), and the 97.33rd percentile on MLE-Bench Revised (vs 97.54th for GPT-6.3 Astra). <a href="https://deploymentsafety.openai.com/gpt-ada" target="_blank" rel="noopener noreferrer">[3]</a></li>
+<li><strong>Biological and chemical (High):</strong> GPT-Ada reached 96.97% accuracy on GPQA Diamond without tools and 61.68% observed pass@1 (65.65% refusal-adjusted) on Multi-select Virology Troubleshooting. <a href="https://deploymentsafety.openai.com/gpt-ada" target="_blank" rel="noopener noreferrer">[3]</a></li>
+</ul>
+
+<p>The juxtaposition inside OpenAI's own documents is striking. The same model line that achieves 95.0% pass@1 arbitrary code execution against recent Chrome renderer vulnerabilities is the one OpenAI used to write a memory-safe Rust replacement for V8 in two days. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a> <a href="https://deploymentsafety.openai.com/gpt-ada" target="_blank" rel="noopener noreferrer">[3]</a></p>
+
+<p>To contain both external misuse and unauthorized model behavior during internal research, OpenAI pairs model refusals with real-time misalignment and misuse monitoring across frontier reinforcement learning runs, evaluations, all internal Codex traffic, and supported external surfaces, with automatic workload pausing for serious alerts. <a href="https://deploymentsafety.openai.com/gpt-ada" target="_blank" rel="noopener noreferrer">[3]</a> All frontier reinforcement learning runs use cached web content instead of live internet access, surrounded by hardened container, virtual machine, and network boundaries, plus weight security and anti-distillation defenses. <a href="https://deploymentsafety.openai.com/gpt-ada" target="_blank" rel="noopener noreferrer">[3]</a></p>
+
+<h2>What to watch next</h2>
+
+<p>Three concrete tests will tell whether Voyager marks a lasting shift in how frontier AI is shipped. First, independent security researchers can now inspect <code>jillclimb</code> directly and see how well an agent-built safe-Rust interpreter holds up under adversarial fuzzing and spec edge cases. <a href="https://github.com/openai/jillclimb" target="_blank" rel="noopener noreferrer">[5]</a> Second, the two physics preprints and SemiAnalysis's kernel and chip benchmarks will face scrutiny from outside teams who have no commercial stake in Voyager. Third, OpenAI promises to bring Voyager capabilities to broadly available models over time, but GPT-Ada already sits at the Critical cybersecurity threshold. <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">[2]</a> <a href="https://deploymentsafety.openai.com/gpt-ada" target="_blank" rel="noopener noreferrer">[3]</a> Whether safeguards catch up fast enough for public release, or whether Critical-rated models stay permanently behind vetted enterprise contracts, is the central governance question going into 2027.</p>
+
+<h2>Sources</h2>
+<ol>
+<li><a href="https://x.com/OpenAI/status/2135014448427565210" target="_blank" rel="noopener noreferrer">OpenAI on X: Introducing OpenAI Voyager and GPT-Ada (21 December 2026)</a></li>
+<li><a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">OpenAI: Introducing OpenAI Voyager (21 December 2026)</a></li>
+<li><a href="https://deploymentsafety.openai.com/gpt-ada" target="_blank" rel="noopener noreferrer">OpenAI Deployment Safety Hub: Addendum to GPT-6.3 Astra System Card: GPT-Ada (21 December 2026)</a></li>
+<li><a href="https://openai.com/index/gpt-ada-physics/" target="_blank" rel="noopener noreferrer">OpenAI: GPT-Ada helps physicists make progress on decades-old problems (21 December 2026)</a></li>
+<li><a href="https://github.com/openai/jillclimb" target="_blank" rel="noopener noreferrer">openai/jillclimb on GitHub: Experimental safe-Rust JavaScript and WebAssembly engine</a></li>
+<li><a href="https://jillclimb.openai.chatgpt.site/" target="_blank" rel="noopener noreferrer">jillclimb interactive browser demo</a></li>
+<li><a href="https://github.com/riscv-software-src/riscv-isa-sim" target="_blank" rel="noopener noreferrer">Spike, the RISC-V ISA Simulator on GitHub</a></li>
+<li><a href="https://www.forecastbench.org/" target="_blank" rel="noopener noreferrer">ForecastBench: A Dynamic Benchmark of AI Forecasting Capabilities</a></li>
+<li><a href="https://www.theverge.com/ai-artificial-intelligence/1060112/openais-new-voyager-program-will-give-businesses-early-access-to-its-new-ai-models" target="_blank" rel="noopener noreferrer">The Verge: OpenAI's new Voyager program will give businesses early access to its new AI models (21 December 2026)</a></li>
+</ol>
+        </div>
+      </article>
+
+      <div class="read-more">
+        <a href="/#post/openai-voyager-gpt-ada-gated-frontier">View on blog →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/vendor/prism/prism.js"></script>
+  <script src="../assets/vendor/prism/components/prism-markup.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-css.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-clike.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-javascript.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-python.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-bash.min.js"></script>
+  <script src="../assets/vendor/prism/components/prism-json.min.js"></script>
+  <script>
+    (function () {
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var link = document.getElementById('prism-theme');
+      if (link) {
+        link.href = dark
+          ? '../assets/vendor/prism/themes/prism-tomorrow.min.css'
+          : '../assets/vendor/prism/themes/prism.min.css';
+      }
+      if (window.Prism) Prism.highlightAll();
+    })();
+  </script>
+</body>
+</html>
